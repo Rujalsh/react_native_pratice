@@ -1,4 +1,4 @@
-import { useUserStore } from "@/store/useStore";
+import { useUserStore } from "@/store/userStore";
 import { useUser } from "@clerk/expo";
 import { useEffect } from "react";
 import { useSupabase } from "./useSupabse";
@@ -27,7 +27,7 @@ export const useUserSync = () => {
         }
 
         if (existingUser) {
-          setCurrency(existingUser.currency ?? "NRS");
+          setCurrency(existingUser.currency ?? "NPR");
           setNeedsOnboarding(!existingUser.currency);
           return;
         }
