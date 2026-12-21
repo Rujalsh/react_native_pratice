@@ -4,7 +4,7 @@ import {
   OnboardingFormValues,
   onboardingSchema,
 } from "@/lib/schemas/onboarding";
-import { useUserStore } from "@/store/useStore";
+import { useUserStore } from "@/store/userStore";
 import { useUser } from "@clerk/expo";
 import { Feather } from "@expo/vector-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,7 +39,7 @@ export default function OnboardingScreen() {
   });
 
   const [selectedCurrency, setSelectedCurrency] = useState(
-    ALL_CURRENCIES.find((c) => c.code === "NRS") ?? ALL_CURRENCIES[0],
+    ALL_CURRENCIES.find((c) => c.code === "NPR") ?? ALL_CURRENCIES[0],
   );
   const [pickerOpen, setPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
