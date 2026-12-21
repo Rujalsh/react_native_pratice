@@ -1,5 +1,5 @@
 import { useUserSync } from "@/hooks/useUserSync";
-import { useUserStore } from "@/store/useStore";
+import { useUserStore } from "@/store/userStore";
 import { useAuth } from "@clerk/expo";
 import { Redirect, Slot, usePathname } from "expo-router";
 import { useEffect, useState } from "react";
