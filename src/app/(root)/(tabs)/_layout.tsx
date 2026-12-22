@@ -22,17 +22,17 @@ export default function TabLayout() {
         <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="transaction">
+      <NativeTabs.Trigger name="transactions">
         <NativeTabs.Trigger.Label>Transactions</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="list.bullet" md="list" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="add_transaction">
+      <NativeTabs.Trigger name="add-transaction">
         <NativeTabs.Trigger.Label>Add</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="plus.circle.fill" md="add_circle" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="assistance">
+      <NativeTabs.Trigger name="assistant">
         <NativeTabs.Trigger.Label>Assistant</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="brain.head.profile" md="psychology" />
       </NativeTabs.Trigger>
