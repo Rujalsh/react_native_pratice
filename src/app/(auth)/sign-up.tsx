@@ -6,13 +6,12 @@ import { Controller, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
   Image,
-  KeyboardAvoidingView,
-  Platform,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import {
   codeSchema,
   SignUpFormValues,
@@ -94,9 +93,10 @@ export default function SignUpScreen() {
     signUp.missingFields.length === 0
   ) {
     return (
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      <KeyboardAwareScrollView
         className="flex-1 bg-brand-body"
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 justify-center px-6 -mt-16">
           <Image
@@ -160,14 +160,15 @@ export default function SignUpScreen() {
             <Text className="text-brand-blue text-sm">Start over</Text>
           </TouchableOpacity>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
     );
   }
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    <KeyboardAwareScrollView
       className="flex-1 bg-white px-4"
+      contentContainerStyle={{ flexGrow: 1 }}
+      keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 justify-center px-6">
         <Image
@@ -301,6 +302,6 @@ export default function SignUpScreen() {
         {/* Required by Clerk for bot protection */}
         <View nativeID="clerk-captcha" />
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardAwareScrollView>
   );
 }

@@ -1,11 +1,5 @@
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Modal, Text, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 
 export function FormSheetModal({
   visible,
@@ -21,7 +15,8 @@ export function FormSheetModal({
   return (
     <Modal visible={visible} animationType="slide" transparent>
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
+        automaticOffset
         className="flex-1 justify-end bg-black/40"
       >
         <View className="bg-brand-body rounded-t-2xl px-5 pt-5 pb-8">

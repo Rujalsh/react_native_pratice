@@ -8,14 +8,16 @@ import { useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  KeyboardAvoidingView,
-  Platform,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 type ChatMessage = {
   id: string;
@@ -60,6 +62,7 @@ export default function AssistantScreen() {
   const currency = useUserStore((s) => s.currency);
   const { refetch: refetchTransactions } = useTransactionsQuery();
   const { refetch: refetchBudget } = useBudgetQuery();
+  const insets = useSafeAreaInsets();
 
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
@@ -68,7 +71,7 @@ export default function AssistantScreen() {
   const sendMessage = async (text: string) => {
     if (!text.trim() || sending || !user) return;
     const userMsg: ChatMessage = {
-      id: Date.now().toString(),
+      id: `user-${messages.length}`,
       role: "user",
       content: text,
     };
@@ -82,14 +85,18 @@ export default function AssistantScreen() {
       const reply = await askAssistant(text, transactions, budget, currency);
       setMessages((prev) => [
         ...prev,
-        { id: (Date.now() + 1).toString(), role: "assistant", content: reply },
+        {
+          id: `assistant-${messages.length + 1}`,
+          role: "assistant",
+          content: reply,
+        },
       ]);
     } catch (err) {
       console.error("Assistant error:", err);
       setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: `assistant-error-${messages.length + 1}`,
           role: "assistant",
           content: "Sorry, something went wrong answering that. Try again.",
         },
@@ -106,8 +113,8 @@ export default function AssistantScreen() {
       </View>
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        keyboardVerticalOffset={Platform.OS === "ios" ? -70 : 0}
+        behavior="padding"
+        automaticOffset
         className="flex-1"
       >
         <FlatList
@@ -144,10 +151,9 @@ export default function AssistantScreen() {
           </View>
         )}
 
-        {/* fixed padding to clear the native tab bar - simplest fix, adjust the 90 if it still overlaps on your device */}
         <View
           className="flex-row items-center gap-2 px-5 pt-2"
-          style={{ paddingBottom: 90 }}
+          style={{ paddingBottom: Math.max(insets.bottom, 8) }}
         >
           <TextInput
             value={input}
