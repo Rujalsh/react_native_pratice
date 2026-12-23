@@ -6,13 +6,12 @@ import { Controller, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
   Image,
-  KeyboardAvoidingView,
-  Platform,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 export default function SignIn() {
   const { signIn, errors, fetchStatus } = useSignIn();
@@ -87,9 +86,10 @@ export default function SignIn() {
 
   if (signIn.status === "needs_client_trust") {
     return (
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      <KeyboardAwareScrollView
         className="flex-1 bg-brand-body"
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 justify-center px-6 -mt-16">
           <Image
@@ -150,14 +150,15 @@ export default function SignIn() {
             <Text className="text-brand-blue text-sm">Start over</Text>
           </TouchableOpacity>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
     );
   }
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    <KeyboardAwareScrollView
       className="flex-1 bg-brand-body"
+      contentContainerStyle={{ flexGrow: 1 }}
+      keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 justify-center px-6 -mt-16">
         <Image
@@ -247,6 +248,6 @@ export default function SignIn() {
           </Link>
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardAwareScrollView>
   );
 }

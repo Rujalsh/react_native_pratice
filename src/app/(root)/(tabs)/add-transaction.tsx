@@ -31,14 +31,15 @@ import { Controller, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
   Alert,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
+  Keyboard,
+  Modal,
+  Pressable,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const TYPE_OPTIONS = [
@@ -205,9 +206,16 @@ export default function AddTransactionScreen() {
         </Text>
       </View>
 
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        className="flex-1"
+      <KeyboardAwareScrollView
+        bottomOffset={16}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingHorizontal: 20,
+          paddingBottom: 100,
+        }}
+        className="flex-1 bg-brand-body"
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
       >
         {loadingAccounts ? (
           <View className="flex-1 items-center justify-center">
@@ -228,13 +236,7 @@ export default function AddTransactionScreen() {
             </Text>
           </View>
         ) : (
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingBottom: 100,
-            }}
-          >
+          <>
             {/* AI capture shortcuts */}
             <View className="flex-row gap-2.5 mb-4">
               <AIActionCard
@@ -352,8 +354,11 @@ export default function AddTransactionScreen() {
               Date
             </Text>
             <TouchableOpacity
-              onPress={() => setDatePickerOpen((v) => !v)}
-              className="flex-row items-center justify-between bg-white border border-[#E8E6DF] rounded-xl px-4 py-3.5 mb-1"
+              onPress={() => {
+                Keyboard.dismiss();
+                setDatePickerOpen(true);
+              }}
+              className="flex-row items-center justify-between bg-white border border-[#E8E6DF] rounded-xl px-4 py-3.5 mb-4"
             >
               <Text className="text-sm text-brand-bg">
                 {format(date, "d MMM yyyy")}
@@ -361,7 +366,7 @@ export default function AddTransactionScreen() {
               <Feather name="calendar" size={16} color="#5C5F68" />
             </TouchableOpacity>
 
-            {datePickerOpen && (
+            {/* {datePickerOpen && (
               <View className="bg-white border border-[#E8E6DF] rounded-xl mb-4 overflow-hidden">
                 <CalendarPicker
                   value={date}
@@ -373,7 +378,7 @@ export default function AddTransactionScreen() {
                 />
               </View>
             )}
-            {!datePickerOpen && <View className="mb-4" />}
+            {!datePickerOpen && <View className="mb-4" />} */}
 
             {/* Description */}
             <Text className="text-brand-bg text-xs font-medium mb-1.5">
@@ -408,9 +413,9 @@ export default function AddTransactionScreen() {
                 {saving ? "Saving…" : "Save transaction"}
               </Text>
             </TouchableOpacity>
-          </ScrollView>
+          </>
         )}
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
 
       {scanning && (
         <View className="absolute inset-0 items-center justify-center bg-black/40">
@@ -420,6 +425,33 @@ export default function AddTransactionScreen() {
           </View>
         </View>
       )}
+
+      <Modal
+        visible={datePickerOpen}
+        transparent
+        animationType="fade"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setDatePickerOpen(false)}
+      >
+        <View className="flex-1 justify-center px-5">
+          {/* Tap outside to close */}
+          <Pressable
+            className="absolute inset-0 bg-black/40"
+            onPress={() => setDatePickerOpen(false)}
+          />
+          <View className="bg-white rounded-2xl overflow-hidden">
+            <CalendarPicker
+              value={date}
+              maximumDate={new Date()}
+              onChange={(selectedDate) => {
+                setValue("date", selectedDate);
+                setDatePickerOpen(false);
+              }}
+            />
+          </View>
+        </View>
+      </Modal>
 
       <VoiceRecorderModal
         visible={voiceModalOpen}
